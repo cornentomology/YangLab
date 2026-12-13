@@ -4,11 +4,22 @@
   <h1 id="join-us-title">{{ hugo.Data.join_us.title }}</h1>
   {{ with hugo.Data.join_us.intro }}<p>{{ . }}</p>{{ end }}
   <nav class="join-us-jump" aria-label="Join Us sections">
-    {{ if $hasHiring }}<a href="#{{ hugo.Data.hiring.id }}">Postdocs</a>{{ end }}
+    <a href="#{{ hugo.Data.hiring.id }}">Postdocs</a>
     {{ range hugo.Data.join_us.inquiries }}<a href="#{{ .id }}">{{ .title }}</a>{{ end }}
   </nav>
 </section>
-{{ partial "lab/hiring.html" . }}
+{{ if $hasHiring }}
+  {{ partial "lab/hiring.html" . }}
+{{ else }}
+  <div class="join-us-inquiries container">
+    <section class="join-us-inquiry" id="{{ hugo.Data.hiring.id }}">
+      <h2>Postdocs</h2>
+      <div class="join-us-inquiry-content">
+        <p>We currently have no open postdoctoral positions.</p>
+      </div>
+    </section>
+  </div>
+{{ end }}
 <div class="join-us-inquiries container">
   {{ range hugo.Data.join_us.inquiries }}
   <section class="join-us-inquiry" id="{{ .id }}" aria-labelledby="{{ .id }}-title">
